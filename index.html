@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="it-IT" data-region="IT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="description" content="Calcolatore Congedo Parentale INPS 2026 (L. 199/2025 fino a 14 anni, 3 mesi all’80% entro 6 anni, Circolare INPS 95/2025, 47/2026 soglia €19.885,13, 130/2026 mesi statutari vs giorni effettivi, RMGG e stima IRPEF 2026 23%/33%/43%) — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Congedo Parentale INPS 2026 — Calcolatore">
+  <meta property="og:description" content="Calcolo esatto in centesimi BigInt dell’indennità di congedo parentale INPS 2026: 80% / 30% / 0%, 14 anni (L. 199/2025), RMGG diretta o con divisore, soglia €19.885,13 e stima IRPEF 2026 offline.">
+  <title>Congedo Parentale INPS 2026</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="IT">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3.5 0-6 2.7-6 6.2V13l-2 2v1h16v-1l-2-2V9.2C18 5.7 15.5 3 12 3Z"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0"/></svg>
+          <strong id="appTitle" data-text="appTitle">Congedo Parentale INPS 2026</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">IT · 2026 (14 anni · 3m 80%)</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn lang-btn" aria-label="Switch language">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Annulla" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Ripeti" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Condividi link">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Guida e impostazioni" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Legge di Bilancio 2026 (L. 199/2025): congedo dipendenti fino a 14 anni, 3 mesi all’80% entro i 6 anni, soglia reddito € 19.885,13 (Circ. INPS 47/2026). Verifica gli aggiornamenti 2027 su inps.it.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">I dati salvati sono illeggibili o in conflitto. L’app usa i valori predefiniti sicuri.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Cancella dati salvati</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Errore imprevisto. Ripristina i dati o ricarica la pagina.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Ripristina</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Sezioni">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Risultato</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Dati</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Dettagli</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Indennità INPS Lorda Totale (80% + 30% · € 0 INPS dipendente)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">80% attivo · Entro 6 anni</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">€1,984.00</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">Netto stim. €1,527.68 (−€456.32 IRPEF) · €0.00 INPS dip.</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="bar80Label">Fascia 80%</span>
+            <div class="bar-track"><span id="bar80Fill" class="bar-fill is-winner"></span></div>
+            <strong id="bar80Val" class="bar-val num accent-text" dir="ltr">€1,984.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="bar30Label">Fascia 30%</span>
+            <div class="bar-track"><span id="bar30Fill" class="bar-fill is-info"></span></div>
+            <strong id="bar30Val" class="bar-val num" dir="ltr">€0.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barNetLabel">Netto stim. IRPEF</span>
+            <div class="bar-track"><span id="barNetFill" class="bar-fill is-net"></span></div>
+            <strong id="barNetVal" class="bar-val num" dir="ltr">€1,527.68</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barGapLabel">Riduzione lorda</span>
+            <div class="bar-track"><span id="barGapFill" class="bar-fill is-warn"></span></div>
+            <strong id="barGapVal" class="bar-val num" dir="ltr">€496.00</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiNetLabel">Netto stimato (dopo IRPEF)</span>
+            <strong id="netOut" class="num accent-text" dir="ltr">€1,527.68</strong>
+            <small id="netSub" class="cell-sub num" dir="ltr">−€456.32 IRPEF · €0 INPS</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiRmggLabel">RMGG giornaliera (Madre / Padre)</span>
+            <strong id="rmggOut" class="num accent-text" dir="ltr">€80.00/g</strong>
+            <small id="rmggSub" class="cell-sub num" dir="ltr">80%: €64.00/g · 30%: €24.00/g</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiMonthsLabel">Mesi statutari &amp; Giorni pagati</span>
+            <strong id="monthsOut" class="num" dir="ltr">1 mese · 31 gg</strong>
+            <small id="monthsSub" class="cell-sub num" dir="ltr">1m 80% · 0m 30% · 0m 0%</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiQuotaLabel">Quota 80% &amp; Bonus papà</span>
+            <strong id="quotaOut" class="num" dir="ltr">3m disp. (0 usati)</strong>
+            <small id="quotaSub" class="cell-sub num" dir="ltr">Tetto coppia: 10m</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Riepilogo Normativo INPS 2026 &amp; Ripartizione</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Regola attiva</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowMother">Madre / Genitore solo</td>
+                <td id="motherRowOut" class="num" dir="ltr">1m (31 gg) → €1,984.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowFather">Padre (Coppia)</td>
+                <td id="fatherRowOut" class="num" dir="ltr">0m (0 gg) → €0.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowCohort">Coorte 80% (Nascita / Fine obbl.)</td>
+                <td id="cohortRowOut" class="num" dir="ltr">3m 80% (post 2024) · figlio 1 anno</td>
+              </tr>
+              <tr>
+                <td data-text="rowLowIncome">Soglia reddito 10°–11° mese (Circ. 47/2026)</td>
+                <td id="lowIncomeRowOut" class="num" dir="ltr">&lt; €19,885.13 (2,5× €7,954.05)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Copia riepilogo</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Esporta CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Stampa A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Condividi</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Includi scenario</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputsTitle">Famiglia, Coorte 80%, RMGG &amp; Durata</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Ripristina</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Scenari rapidi">
+          <button id="presetJan31Btn" type="button" class="chip-btn is-active" data-text="presetJan31">Gennaio 31gg · 80%</button>
+          <button id="presetCouple9mBtn" type="button" class="chip-btn" data-text="presetCouple9m">Coppia 6+3m · 33%</button>
+          <button id="presetSingle11mBtn" type="button" class="chip-btn" data-text="presetSingle11m">Genitore solo 11m</button>
+          <button id="presetAge13Btn" type="button" class="chip-btn" data-text="presetAge13">Figlio 13 anni · 30%</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-text="familyModeLabel">Nucleo familiare (Dipendenti)</span>
+            <select id="familyModeIn">
+              <option value="couple" selected data-text="familyCouple">Coppia dipendenti (max 10/11m)</option>
+              <option value="single" data-text="familySingle">Genitore solo / Affido escl. (11m)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="childAgeLabel">Età del figlio (0–13 anni · L. 199/2025)</span>
+            <input id="childAgeYearsIn" type="text" inputmode="numeric" autocomplete="off" value="1" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="birthCohortLabel">Anno di nascita biologica del figlio</span>
+            <select id="birthCohortIn">
+              <option value="post_2024" selected data-text="cohortPost2024">2025 / 2026 (3 mesi all’80%)</option>
+              <option value="year_2024" data-text="cohort2024">2024 (2 mesi all’80%)</option>
+              <option value="year_2023" data-text="cohort2023">2023 (1 mese all’80%)</option>
+              <option value="pre_2023" data-text="cohortPre2023">2022 o prec. (0 mesi all’80%)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="mandatoryCohortLabel">Fine congedo obbligatorio maternità/paternità</span>
+            <select id="mandatoryLeaveCohortIn">
+              <option value="post_2024" selected data-text="cohortPost2024">2025 / 2026 (3 mesi all’80%)</option>
+              <option value="year_2024" data-text="cohort2024">2024 (2 mesi all’80%)</option>
+              <option value="year_2023" data-text="cohort2023">2023 (1 mese all’80%)</option>
+              <option value="pre_2023" data-text="cohortPre2023">2022 o prec. (0 mesi all’80%)</option>
+              <option value="none" data-text="cohortNone">Non fruito / Non applicabile</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="priorUsed80Label">Mesi all’80% già fruiti in precedenza (0–3)</span>
+            <input id="priorUsed80MonthsIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="priority80Label">Priorità coppia (80% + 3m condivisi dei 9m)</span>
+            <select id="priority80In">
+              <option value="mother" selected data-text="priorityMother">Prima la Madre (80% + 3m condivisi)</option>
+              <option value="father" data-text="priorityFather">Prima il Padre (80% + 3m condivisi)</option>
+              <option value="higher_salary" data-text="priorityHigher">RMGG più alta (ottimizza lordo)</option>
+            </select>
+          </label>
+
+          <label class="field span-2">
+            <span data-text="rmggModeLabel">Modalità calcolo RMGG (Art. 23 c. 4–5)</span>
+            <select id="rmggInputModeIn">
+              <option value="monthly_divisor" selected data-text="rmggMonthlyDivisor">Retribuzione mensile ÷ Divisore (30 o 22–31)</option>
+              <option value="direct_daily" data-text="rmggDirectDaily">RMGG giornaliera diretta da busta paga (€/g)</option>
+            </select>
+          </label>
+        </div>
+
+        <details id="motherDetails" class="sub-panel" open>
+          <summary data-text="motherSectionTitle">Madre / Genitore solo — RMGG, Mesi, Giorni &amp; IRPEF</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="motherGrossLabel">Retribuzione mensile lorda (escl. 13ª, €/m)</span>
+              <input id="motherMonthlyGrossIn" type="text" inputmode="decimal" autocomplete="off" value="2400.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="motherDivisorLabel">Divisore RMGG (30 imp. / 22–31 op.)</span>
+              <input id="motherDivisorIn" type="text" inputmode="numeric" autocomplete="off" value="30" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="motherDirectRmggLabel">RMGG giornaliera diretta (€/giorno)</span>
+              <input id="motherDirectRmggIn" type="text" inputmode="decimal" autocomplete="off" value="80.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="irpefLabel">Aliquota marginale IRPEF 2026 (stima)</span>
+              <select id="motherIrpefPctIn">
+                <option value="0" data-text="irpef0">0% (No-tax area · indicativa)</option>
+                <option value="23" selected data-text="irpef23">23% (fino a € 28.000)</option>
+                <option value="33" data-text="irpef33">33% (&gt; € 28k–€ 50k · 2026)</option>
+                <option value="43" data-text="irpef43">43% (oltre € 50.000)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="motherMonthsLabel">Mesi statutari fruiti (0–6 coppia / 0–11 solo)</span>
+              <input id="motherMonthsIn" type="text" inputmode="numeric" autocomplete="off" value="1" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="motherPaidDaysLabel">Giorni effettivi indennizzabili (es. 31 gen.)</span>
+              <input id="motherPaidDaysIn" type="text" inputmode="numeric" autocomplete="off" value="31" dir="ltr">
+            </label>
+            <label class="field span-2">
+              <span data-text="motherIncomeLabel">Reddito annuo individuale (soglia € 19.885,13)</span>
+              <input id="motherAnnualIncomeIn" type="text" inputmode="decimal" autocomplete="off" value="31200.00" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <details id="fatherDetails" class="sub-panel">
+          <summary data-text="fatherSectionTitle">Padre (solo modalità Coppia) — RMGG, Mesi, Giorni &amp; IRPEF</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="fatherGrossLabel">Retribuzione mensile lorda Padre (escl. 13ª, €/m)</span>
+              <input id="fatherMonthlyGrossIn" type="text" inputmode="decimal" autocomplete="off" value="2700.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="fatherDivisorLabel">Divisore RMGG Padre (30 imp. / 22–31 op.)</span>
+              <input id="fatherDivisorIn" type="text" inputmode="numeric" autocomplete="off" value="30" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="fatherDirectRmggLabel">RMGG giornaliera diretta Padre (€/giorno)</span>
+              <input id="fatherDirectRmggIn" type="text" inputmode="decimal" autocomplete="off" value="90.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="irpefLabel">Aliquota marginale IRPEF 2026 (stima)</span>
+              <select id="fatherIrpefPctIn">
+                <option value="0" data-text="irpef0">0% (No-tax area · indicativa)</option>
+                <option value="23" data-text="irpef23">23% (fino a € 28.000)</option>
+                <option value="33" selected data-text="irpef33">33% (&gt; € 28k–€ 50k · 2026)</option>
+                <option value="43" data-text="irpef43">43% (oltre € 50.000)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="fatherMonthsLabel">Mesi statutari Padre (0–6 · 7 se ≥3m bonus)</span>
+              <input id="fatherMonthsIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="fatherPaidDaysLabel">Giorni effettivi indennizzabili Padre</span>
+              <input id="fatherPaidDaysIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field span-2">
+              <span data-text="fatherIncomeLabel">Reddito annuo individuale Padre (€/anno)</span>
+              <input id="fatherAnnualIncomeIn" type="text" inputmode="decimal" autocomplete="off" value="35100.00" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <p class="legal-note" data-text="legalNote">Lavoratori dipendenti (nascita biologica). Art. 34 c. 1 D.Lgs. 151/2001 esclude i ratei di 13ª/14ª dalla RMGG (Art. 23 c. 2); la 13ª matura col datore (Art. 34 c. 5). Esclusi: adozione/affido, Gestione Separata, autonomi, domestici, domicilio, sospesi, art. 33 L. 104, congedo a ore, integrazioni CCNL/PA e conguaglio CU/addizionali. Arrotondamento al centesimo half-up per convenzione di modello.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" hidden data-text="undoBtn">Annulla</button>
+  </div>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">Guida, Fonti Ufficiali INPS, Lingua &amp; Privacy</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Chiudi">×</button>
+    </div>
+    <div class="dialog-body">
+      <section class="pref-row">
+        <label for="language" data-text="langLabel">Lingua / Language</label>
+        <select id="language" class="lang-select">
+          <option value="it-IT" selected>Italiano (IT)</option>
+          <option value="en">English (EN)</option>
+        </select>
+      </section>
+      <section>
+        <h3 data-text="sourcesHeading">Fonti primarie ufficiali italiane (2026)</h3>
+        <p data-text="sourcesBody">D.Lgs. 151/2001 (Artt. 23, 32, 34, 35); D.Lgs. 105/2022; L. 197/2022; L. 213/2023; L. 207/2024 Art. 1 cc. 217–218; Legge di Bilancio 2026 (L. 199/2025 Art. 1 c. 219 estensione 14 anni &amp; c. 3 IRPEF 33%); Circolare INPS n. 95/2025 (3 mesi 80% doppio criterio nascita/fine obbl.); Messaggio INPS n. 251/2026; Circolare INPS n. 47/2026 (€ 7.954,05 / € 19.885,13); Circolare INPS n. 130/2026 (mesi statutari vs giorni effettivi, festività in ferie/malattia escluse).</p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Regole di legge vs Convenzioni di stima</h3>
+        <p data-text="assumptionsBody">Tutti i calcoli usano centesimi interi BigInt esatti. I mesi statutari (0–11) sono separati dai giorni indennizzabili effettivi (es. 1–31 gennaio = 1 mese statutario e 31 giorni pagati). In coppia, l’80% spetta solo entro i 3 mesi non trasferibili di ciascun genitore. L’IRPEF è una stima marginale indicativa (escluse detrazioni art. 13 TUIR e addizionali); i contributi INPS dipendente sull’indennità sono € 0 (contribuzione figurativa).</p>
+      </section>
+      <section class="pref-row">
+        <span data-text="saveLocalLabel">Salva i dati su questo dispositivo (disattivo di default)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalBtn">Salva su questo dispositivo</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Cancella dati salvati</button>
+        </div>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Aggiornamenti &amp; Offline</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Aggiorna app</button>
+        <p data-text="browserUpdates">L’app verifica gli aggiornamenti quando sei online.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="it-congedo-parentale-offline.html" data-text="downloadOffline">Scarica HTML offline</a>
+        <p data-text="downloadHelp">Salva un unico file HTML autonomo utilizzabile offline.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">Tutte le versioni</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=it-congedo-parentale" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

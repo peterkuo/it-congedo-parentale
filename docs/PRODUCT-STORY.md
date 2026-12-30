@@ -1,0 +1,3 @@
+# Product Story — `it-congedo-parentale`
+
+Built for working parents in Italy navigating the 2026 *Congedo parentale INPS* rules after *Legge di Bilancio 2026* (L. 199/2025): extending employee parental leave up to age 14, preserving 3 enhanced 80% months under age 6 (shared as a couple within each parent's own non-transferable 3 months), separating statutory months from actual paid calendar days (such as 31-day January blocks under INPS Circolare 130/2026), and applying the €19,885.13 low-income threshold (INPS Circolare 47/2026) and 2026 33% middle IRPEF bracket — 100% offline with zero data collection.

@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "IT-INPS-AMOUNT: Strict EUR cents parser (2 decimals, ungrouped, unsigned, 0..50,000.00)",
+      "regional": true
+    },
+    "motherMonthlyGrossField": {
+      "kind": "field",
+      "basis": "D.Lgs. 151/2001 Art. 23 & Art. 34 c. 1: Mother/Single monthly gross salary (excl. 13th) accepts 0.00..50,000.00 EUR",
+      "regional": true
+    },
+    "motherDirectRmggField": {
+      "kind": "field",
+      "basis": "D.Lgs. 151/2001 Art. 23: Direct daily RMGG accepts 0.00..2,000.00 EUR/day",
+      "regional": true
+    },
+    "motherDivisorField": {
+      "kind": "field",
+      "basis": "D.Lgs. 151/2001 Art. 23 cc. 4-5 & INPS Circ. 60/2002: RMGG divisor accepts integer 22..31 (30 standard impiegati)",
+      "regional": true
+    },
+    "childAgeYearsField": {
+      "kind": "field",
+      "basis": "L. 199/2025 Art. 1 c. 219 & INPS Msg. 251/2026: Child age accepts integer 0..13 consistent with biological birth cohort",
+      "regional": true
+    },
+    "motherMonthsField": {
+      "kind": "field",
+      "basis": "D.Lgs. 151/2001 Art. 32: Mother statutory months capped at 6 (couple) or 11 (genitore solo)",
+      "regional": true
+    },
+    "motherPaidDaysField": {
+      "kind": "field",
+      "basis": "INPS Circ. 130/2026 §§ 1, 4: Actual indemnifiable leave days bounded by 1..months*31 (0 when months=0)",
+      "regional": true
+    },
+    "fatherMonthsField": {
+      "kind": "field",
+      "basis": "D.Lgs. 151/2001 Art. 32 c. 1-2: Father statutory months capped at 6 (or 7 if >=3m bonus papà) in couple mode; 0 in single mode",
+      "regional": true
+    },
+    "priorUsed80MonthsField": {
+      "kind": "field",
+      "basis": "INPS Circ. 95/2025: Prior used 80% months bounded by 0..base cohort quota",
+      "regional": true
+    },
+    "familyModeEnumField": {
+      "kind": "field",
+      "basis": "Family mode enum accepts couple or single (genitore solo)",
+      "regional": true
+    },
+    "rmggInputModeEnumField": {
+      "kind": "field",
+      "basis": "RMGG input mode enum accepts monthly_divisor or direct_daily",
+      "regional": true
+    },
+    "childAge6Cliff": {
+      "kind": "boundary",
+      "basis": "D.Lgs. 151/2001 Art. 34 c. 1 & Circ. 95/2025: 80% enhanced rate cliff at child's 6th birthday (age 5 -> €1,920 vs age 6 -> €720)",
+      "regional": true
+    },
+    "lowIncomeThresholdCliff": {
+      "kind": "boundary",
+      "basis": "D.Lgs. 151/2001 Art. 34 c. 3 & INPS Circ. 47/2026: Strict < €19,885.13 threshold for Months 10-11 (and father 7th month) 30% vs 0%",
+      "regional": true
+    },
+    "fatherBonus3MonthCliff": {
+      "kind": "boundary",
+      "basis": "D.Lgs. 151/2001 Art. 32 c. 2: Father taking >= 3 months unlocks 11-month couple cap & 7-month father cap",
+      "regional": true
+    },
+    "january31DayMonthCheck": {
+      "kind": "boundary",
+      "basis": "INPS Circ. 130/2026 §§ 1, 4: Full 31-day January month pays 31 days (€1,984) vs 30 days (€1,920) while consuming 1 statutory month",
+      "regional": true
+    }
+  }
+}

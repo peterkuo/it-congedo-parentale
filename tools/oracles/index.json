@@ -1,0 +1,2022 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "it-congedo-parentale",
+  "cases": [
+    {
+      "id": "it-01-jan-31d-80pct-default",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-01-jan-31d-80pct-default: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "1",
+        "motherPaidDays": "31",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "motherRmggDailyCents": "8000",
+        "total80Months": "1",
+        "totalGross80Cents": "198400",
+        "totalGrossIndemnityCents": "198400",
+        "totalFullSalaryEquivCents": "248000",
+        "totalGrossGapCents": "49600",
+        "totalEstIrpefCents": "45632",
+        "totalEstNetCents": "152768",
+        "employeeInpsCents": "0"
+      }
+    },
+    {
+      "id": "it-02-std-30d-month-80pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-02-std-30d-month-80pct: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "1",
+        "motherPaidDays": "30",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "totalGross80Cents": "192000",
+        "totalGrossIndemnityCents": "192000",
+        "totalEstIrpefCents": "44160",
+        "totalEstNetCents": "147840"
+      }
+    },
+    {
+      "id": "it-03-feb-28d-month-80pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-03-feb-28d-month-80pct: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "1",
+        "motherPaidDays": "28",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "totalGross80Cents": "179200",
+        "totalGrossIndemnityCents": "179200",
+        "totalEstIrpefCents": "41216",
+        "totalEstNetCents": "137984"
+      }
+    },
+    {
+      "id": "it-04-3m-90d-80pct-23irpef",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-04-3m-90d-80pct-23irpef: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "3",
+        "motherPaidDays": "90",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "total80Months": "3",
+        "totalGross80Cents": "576000",
+        "totalGrossIndemnityCents": "576000",
+        "totalGrossGapCents": "144000",
+        "totalEstIrpefCents": "132480",
+        "totalEstNetCents": "443520"
+      }
+    },
+    {
+      "id": "it-05-couple-9m-mother6-father3-33irpef",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-05-couple-9m-mother6-father3-33irpef: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "3000.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "6",
+        "motherPaidDays": "180",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "33",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "3",
+        "fatherPaidDays": "90",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "fatherBonusUnlocked": true,
+        "mother80Months": "3",
+        "mother30UncondMonths": "3",
+        "father80Months": "0",
+        "father30UncondMonths": "3",
+        "motherTotalGrossCents": "990000",
+        "fatherTotalGrossCents": "243000",
+        "totalGrossIndemnityCents": "1233000",
+        "totalEstIrpefCents": "406890",
+        "totalEstNetCents": "826110"
+      }
+    },
+    {
+      "id": "it-06-couple-11m-high-income-unpaid",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-06-couple-11m-high-income-unpaid: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "3000.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "6",
+        "motherPaidDays": "180",
+        "motherAnnualIncomeEur": "39000.00",
+        "motherIrpefPct": "33",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "5",
+        "fatherPaidDays": "150",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "fatherBonusUnlocked": true,
+        "totalStatutoryMonths": "11",
+        "total80Months": "3",
+        "total30UncondMonths": "6",
+        "total30LowMonths": "0",
+        "totalUnpaidMonths": "2",
+        "fatherUnpaidMonths": "2",
+        "totalGrossIndemnityCents": "1233000"
+      }
+    },
+    {
+      "id": "it-07-couple-11m-low-income-30pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-07-couple-11m-low-income-30pct: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "3000.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "6",
+        "motherPaidDays": "180",
+        "motherAnnualIncomeEur": "39000.00",
+        "motherIrpefPct": "33",
+        "fatherMonthlyGrossEur": "1500.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "5",
+        "fatherPaidDays": "150",
+        "fatherAnnualIncomeEur": "18000.00",
+        "fatherIrpefPct": "23"
+      },
+      "expected": {
+        "fatherLowIncomeEligible": true,
+        "father30UncondMonths": "3",
+        "father30LowMonths": "2",
+        "fatherUnpaidMonths": "0",
+        "fatherTotalGrossCents": "225000",
+        "motherTotalGrossCents": "990000",
+        "totalGrossIndemnityCents": "1215000"
+      }
+    },
+    {
+      "id": "it-08-couple-10m-father2-no-bonus",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-08-couple-10m-father2-no-bonus: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "6",
+        "motherPaidDays": "180",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2400.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "2",
+        "fatherPaidDays": "60",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "23"
+      },
+      "expected": {
+        "fatherBonusUnlocked": false,
+        "totalStatutoryMonths": "8",
+        "total80Months": "3",
+        "total30UncondMonths": "5",
+        "totalGross80Cents": "576000",
+        "totalGross30Cents": "360000",
+        "totalGrossIndemnityCents": "936000"
+      }
+    },
+    {
+      "id": "it-09-couple-higher-salary-priority",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-09-couple-higher-salary-priority: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "higher_salary",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2500.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "3",
+        "motherPaidDays": "90",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "33",
+        "fatherMonthlyGrossEur": "4600.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "3",
+        "fatherPaidDays": "90",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "43"
+      },
+      "expected": {
+        "mother80Months": "0",
+        "father80Months": "3",
+        "fatherTotalGrossCents": "1104000",
+        "fatherEstIrpefCents": "474720",
+        "fatherEstNetCents": "629280",
+        "motherTotalGrossCents": "225000",
+        "motherEstIrpefCents": "74250",
+        "motherEstNetCents": "150750",
+        "totalGrossIndemnityCents": "1329000",
+        "totalEstNetCents": "780030"
+      }
+    },
+    {
+      "id": "it-10-couple-father-priority-split-80",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-10-couple-father-priority-split-80: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "father",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "2",
+        "motherPaidDays": "60",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "3000.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "2",
+        "fatherPaidDays": "60",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "father80Months": "2",
+        "mother80Months": "1",
+        "mother30UncondMonths": "1",
+        "fatherTotalGrossCents": "480000",
+        "motherTotalGrossCents": "264000",
+        "totalGrossIndemnityCents": "744000"
+      }
+    },
+    {
+      "id": "it-11-couple-nontransferable-80-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-11-couple-nontransferable-80-cap: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "3000.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "5",
+        "motherPaidDays": "150",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "33",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "mother80Months": "3",
+        "mother30UncondMonths": "2",
+        "totalGross80Cents": "720000",
+        "totalGross30Cents": "180000",
+        "totalGrossIndemnityCents": "900000"
+      }
+    },
+    {
+      "id": "it-12-father-7th-month-above-threshold",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-12-father-7th-month-above-threshold: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "0",
+        "motherPaidDays": "0",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "7",
+        "fatherPaidDays": "210",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "fatherBonusUnlocked": true,
+        "father80Months": "3",
+        "father30UncondMonths": "3",
+        "father30LowMonths": "0",
+        "fatherUnpaidMonths": "1",
+        "totalGross80Cents": "648000",
+        "totalGross30Cents": "243000",
+        "totalGrossIndemnityCents": "891000",
+        "totalEstIrpefCents": "294030",
+        "totalEstNetCents": "596970"
+      }
+    },
+    {
+      "id": "it-13-father-7th-month-below-threshold",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-13-father-7th-month-below-threshold: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "0",
+        "motherPaidDays": "0",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "7",
+        "fatherPaidDays": "210",
+        "fatherAnnualIncomeEur": "18000.00",
+        "fatherIrpefPct": "23"
+      },
+      "expected": {
+        "fatherLowIncomeEligible": true,
+        "father80Months": "3",
+        "father30UncondMonths": "3",
+        "father30LowMonths": "1",
+        "fatherUnpaidMonths": "0",
+        "totalGrossIndemnityCents": "972000",
+        "totalEstIrpefCents": "223560",
+        "totalEstNetCents": "748440"
+      }
+    },
+    {
+      "id": "it-14-single-11m-low-19885-12",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-14-single-11m-low-19885-12: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "single",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "1500.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "11",
+        "motherPaidDays": "330",
+        "motherAnnualIncomeEur": "19885.12",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "motherLowIncomeEligible": true,
+        "mother80Months": "3",
+        "mother30UncondMonths": "6",
+        "mother30LowMonths": "2",
+        "motherUnpaidMonths": "0",
+        "totalGross80Cents": "360000",
+        "totalGross30Cents": "360000",
+        "totalGrossIndemnityCents": "720000",
+        "totalEstIrpefCents": "165600",
+        "totalEstNetCents": "554400"
+      }
+    },
+    {
+      "id": "it-15-single-11m-cliff-19885-13",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-15-single-11m-cliff-19885-13: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "single",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "1500.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "11",
+        "motherPaidDays": "330",
+        "motherAnnualIncomeEur": "19885.13",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "motherLowIncomeEligible": false,
+        "mother80Months": "3",
+        "mother30UncondMonths": "6",
+        "mother30LowMonths": "0",
+        "motherUnpaidMonths": "2",
+        "totalGross80Cents": "360000",
+        "totalGross30Cents": "270000",
+        "totalGrossIndemnityCents": "630000",
+        "totalEstIrpefCents": "144900",
+        "totalEstNetCents": "485100"
+      }
+    },
+    {
+      "id": "it-16-single-3m-80pct-post2024",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-16-single-3m-80pct-post2024: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "single",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "3",
+        "motherPaidDays": "90",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "mother80Months": "3",
+        "totalGrossIndemnityCents": "576000",
+        "totalEstNetCents": "443520"
+      }
+    },
+    {
+      "id": "it-17-single-9m-high-income",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-17-single-9m-high-income: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "single",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "3000.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "9",
+        "motherPaidDays": "270",
+        "motherAnnualIncomeEur": "39000.00",
+        "motherIrpefPct": "33",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "mother80Months": "3",
+        "mother30UncondMonths": "6",
+        "motherUnpaidMonths": "0",
+        "totalGross80Cents": "720000",
+        "totalGross30Cents": "540000",
+        "totalGrossIndemnityCents": "1260000",
+        "totalEstIrpefCents": "415800",
+        "totalEstNetCents": "844200"
+      }
+    },
+    {
+      "id": "it-18-age-5-eligible-80pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-18-age-5-eligible-80pct: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "single",
+        "childAgeYears": "5",
+        "birthCohort": "pre_2023",
+        "mandatoryLeaveCohort": "year_2023",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "1",
+        "motherPaidDays": "30",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "base80Months": "1",
+        "remaining80Months": "1",
+        "total80Months": "1",
+        "totalGrossIndemnityCents": "192000"
+      }
+    },
+    {
+      "id": "it-19-age-6-cliff-drops-to-30pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-19-age-6-cliff-drops-to-30pct: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "single",
+        "childAgeYears": "6",
+        "birthCohort": "pre_2023",
+        "mandatoryLeaveCohort": "year_2023",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "1",
+        "motherPaidDays": "30",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "base80Months": "1",
+        "remaining80Months": "0",
+        "total80Months": "0",
+        "total30UncondMonths": "1",
+        "totalGrossIndemnityCents": "72000"
+      }
+    },
+    {
+      "id": "it-20-age-13-2026-extension-30pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-20-age-13-2026-extension-30pct: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "13",
+        "birthCohort": "pre_2023",
+        "mandatoryLeaveCohort": "pre_2023",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2100.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "2",
+        "motherPaidDays": "60",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "remaining80Months": "0",
+        "total80Months": "0",
+        "total30UncondMonths": "2",
+        "totalGrossIndemnityCents": "126000",
+        "totalEstIrpefCents": "28980",
+        "totalEstNetCents": "97020"
+      }
+    },
+    {
+      "id": "it-21-cohort-2024-2m-80pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-21-cohort-2024-2m-80pct: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "single",
+        "childAgeYears": "2",
+        "birthCohort": "year_2024",
+        "mandatoryLeaveCohort": "year_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "3",
+        "motherPaidDays": "90",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "base80Months": "2",
+        "total80Months": "2",
+        "total30UncondMonths": "1",
+        "totalGross80Cents": "384000",
+        "totalGross30Cents": "72000",
+        "totalGrossIndemnityCents": "456000"
+      }
+    },
+    {
+      "id": "it-22-cohort-2023-1m-80pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-22-cohort-2023-1m-80pct: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "single",
+        "childAgeYears": "3",
+        "birthCohort": "year_2023",
+        "mandatoryLeaveCohort": "year_2023",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "3",
+        "motherPaidDays": "90",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "base80Months": "1",
+        "total80Months": "1",
+        "total30UncondMonths": "2",
+        "totalGross80Cents": "192000",
+        "totalGross30Cents": "144000",
+        "totalGrossIndemnityCents": "336000"
+      }
+    },
+    {
+      "id": "it-23-cohort-pre2023-0m-80pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-23-cohort-pre2023-0m-80pct: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "single",
+        "childAgeYears": "4",
+        "birthCohort": "pre_2023",
+        "mandatoryLeaveCohort": "pre_2023",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "3",
+        "motherPaidDays": "90",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "base80Months": "0",
+        "total80Months": "0",
+        "total30UncondMonths": "3",
+        "totalGrossIndemnityCents": "216000"
+      }
+    },
+    {
+      "id": "it-24-dual-cohort-birth2024-mand2025",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-24-dual-cohort-birth2024-mand2025: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "single",
+        "childAgeYears": "2",
+        "birthCohort": "year_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "3",
+        "motherPaidDays": "90",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "base80Months": "3",
+        "remaining80Months": "3",
+        "total80Months": "3",
+        "totalGrossIndemnityCents": "576000"
+      }
+    },
+    {
+      "id": "it-25-dual-cohort-birth2025-mand-none",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-25-dual-cohort-birth2025-mand-none: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "single",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "none",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "3",
+        "motherPaidDays": "90",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "base80Months": "3",
+        "remaining80Months": "3",
+        "total80Months": "3",
+        "totalGrossIndemnityCents": "576000"
+      }
+    },
+    {
+      "id": "it-26-prior-used-80-1m-remaining-2m",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-26-prior-used-80-1m-remaining-2m: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "single",
+        "childAgeYears": "2",
+        "birthCohort": "year_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "1",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "3",
+        "motherPaidDays": "90",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "base80Months": "3",
+        "remaining80Months": "2",
+        "total80Months": "2",
+        "total30UncondMonths": "1",
+        "totalGrossIndemnityCents": "456000",
+        "totalEstIrpefCents": "104880",
+        "totalEstNetCents": "351120"
+      }
+    },
+    {
+      "id": "it-27-prior-used-80-3m-remaining-0m",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-27-prior-used-80-3m-remaining-0m: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "single",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "3",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "2",
+        "motherPaidDays": "60",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "base80Months": "3",
+        "remaining80Months": "0",
+        "total80Months": "0",
+        "total30UncondMonths": "2",
+        "totalGrossIndemnityCents": "144000"
+      }
+    },
+    {
+      "id": "it-28-operaio-divisor-26-13d",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-28-operaio-divisor-26-13d: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "1950.00",
+        "motherDivisor": "26",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "1",
+        "motherPaidDays": "13",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "motherRmggDailyCents": "7500",
+        "totalGross80Cents": "78000",
+        "totalGrossIndemnityCents": "78000",
+        "totalEstIrpefCents": "17940",
+        "totalEstNetCents": "60060"
+      }
+    },
+    {
+      "id": "it-29-custom-divisor-22-10d",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-29-custom-divisor-22-10d: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2200.00",
+        "motherDivisor": "22",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "1",
+        "motherPaidDays": "10",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "motherRmggDailyCents": "10000",
+        "totalGross80Cents": "80000",
+        "totalGrossIndemnityCents": "80000",
+        "totalEstIrpefCents": "18400",
+        "totalEstNetCents": "61600"
+      }
+    },
+    {
+      "id": "it-30-direct-daily-rmgg-33irpef",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-30-direct-daily-rmgg-33irpef: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "direct_daily",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "95.50",
+        "motherMonths": "1",
+        "motherPaidDays": "30",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "33",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "motherRmggDailyCents": "9550",
+        "totalGross80Cents": "229200",
+        "totalGrossIndemnityCents": "229200",
+        "totalEstIrpefCents": "75636",
+        "totalEstNetCents": "153564"
+      }
+    },
+    {
+      "id": "it-31-irpef-0pct-notax-43pct-high",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-31-irpef-0pct-notax-43pct-high: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "1200.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "1",
+        "motherPaidDays": "30",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "0",
+        "fatherMonthlyGrossEur": "5400.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "1",
+        "fatherPaidDays": "30",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "43"
+      },
+      "expected": {
+        "mother80Months": "1",
+        "father80Months": "1",
+        "motherTotalGrossCents": "96000",
+        "motherEstIrpefCents": "0",
+        "motherEstNetCents": "96000",
+        "fatherTotalGrossCents": "432000",
+        "fatherEstIrpefCents": "185760",
+        "fatherEstNetCents": "246240",
+        "totalGrossIndemnityCents": "528000",
+        "totalEstIrpefCents": "185760",
+        "totalEstNetCents": "342240"
+      }
+    },
+    {
+      "id": "it-32-zero-months-zero-days-clean",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "it-inps-congedo-parentale-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "DLgs-151-2001-Art23-32-34-35",
+        "L-199-2025-Art1-c219-c3",
+        "INPS-Circ-95-2025",
+        "INPS-Circ-47-2026",
+        "INPS-Circ-130-2026"
+      ],
+      "derivation": [
+        "Independent hand calculation for it-32-zero-months-zero-days-clean: exact BigInt cent arithmetic per docs/LAW-SPEC.md Section 3-4."
+      ],
+      "input": {
+        "familyMode": "couple",
+        "childAgeYears": "1",
+        "birthCohort": "post_2024",
+        "mandatoryLeaveCohort": "post_2024",
+        "priorUsed80Months": "0",
+        "priority80": "mother",
+        "rmggInputMode": "monthly_divisor",
+        "motherMonthlyGrossEur": "2400.00",
+        "motherDivisor": "30",
+        "motherDirectRmggEur": "80.00",
+        "motherMonths": "0",
+        "motherPaidDays": "0",
+        "motherAnnualIncomeEur": "31200.00",
+        "motherIrpefPct": "23",
+        "fatherMonthlyGrossEur": "2700.00",
+        "fatherDivisor": "30",
+        "fatherDirectRmggEur": "90.00",
+        "fatherMonths": "0",
+        "fatherPaidDays": "0",
+        "fatherAnnualIncomeEur": "35100.00",
+        "fatherIrpefPct": "33"
+      },
+      "expected": {
+        "totalStatutoryMonths": "0",
+        "totalPaidDays": "0",
+        "totalGrossIndemnityCents": "0",
+        "totalEstNetCents": "0"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "5000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "2,400.00",
+        null
+      ],
+      "extra": [
+        [
+          "2400.00",
+          240000
+        ],
+        [
+          "19885.13",
+          1988513
+        ],
+        [
+          "2,400.00",
+          null
+        ],
+        [
+          "-10.00",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "IT-INPS-AMOUNT: Strict EUR cents parser (2 decimals, ungrouped, unsigned, 0..50,000.00)"
+    },
+    "fields": {
+      "motherMonthlyGrossField": {
+        "field": "motherMonthlyGrossEur",
+        "outputId": "totalGrossIndemnityCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "2400.00",
+          198400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-10.00",
+            null
+          ],
+          [
+            "50000.01",
+            null
+          ],
+          [
+            "2,400.00",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "D.Lgs. 151/2001 Art. 23 & Art. 34 c. 1: Mother/Single monthly gross salary (excl. 13th) accepts 0.00..50,000.00 EUR"
+      },
+      "motherDirectRmggField": {
+        "field": "motherDirectRmggEur",
+        "outputId": "totalGrossIndemnityCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "80.00",
+          198400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "2000.01",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "D.Lgs. 151/2001 Art. 23: Direct daily RMGG accepts 0.00..2,000.00 EUR/day"
+      },
+      "motherDivisorField": {
+        "field": "motherDivisor",
+        "outputId": "motherRmggDailyCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "30",
+          8000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "21",
+            null
+          ],
+          [
+            "32",
+            null
+          ],
+          [
+            "26.5",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "D.Lgs. 151/2001 Art. 23 cc. 4-5 & INPS Circ. 60/2002: RMGG divisor accepts integer 22..31 (30 standard impiegati)"
+      },
+      "childAgeYearsField": {
+        "field": "childAgeYears",
+        "outputId": "totalGrossIndemnityCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "1",
+          198400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            "14",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "L. 199/2025 Art. 1 c. 219 & INPS Msg. 251/2026: Child age accepts integer 0..13 consistent with biological birth cohort"
+      },
+      "motherMonthsField": {
+        "field": "motherMonths",
+        "outputId": "totalGrossIndemnityCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "1",
+          198400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "7",
+            null
+          ],
+          [
+            "12",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "D.Lgs. 151/2001 Art. 32: Mother statutory months capped at 6 (couple) or 11 (genitore solo)"
+      },
+      "motherPaidDaysField": {
+        "field": "motherPaidDays",
+        "outputId": "totalGrossIndemnityCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "31",
+          198400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "32",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "INPS Circ. 130/2026 §§ 1, 4: Actual indemnifiable leave days bounded by 1..months*31 (0 when months=0)"
+      },
+      "fatherMonthsField": {
+        "field": "fatherMonths",
+        "outputId": "totalGrossIndemnityCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0",
+          198400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "8",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "D.Lgs. 151/2001 Art. 32 c. 1-2: Father statutory months capped at 6 (or 7 if >=3m bonus papà) in couple mode; 0 in single mode"
+      },
+      "priorUsed80MonthsField": {
+        "field": "priorUsed80Months",
+        "outputId": "remaining80Months",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0",
+          3
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "4",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "INPS Circ. 95/2025: Prior used 80% months bounded by 0..base cohort quota"
+      },
+      "familyModeEnumField": {
+        "field": "familyMode",
+        "outputId": "totalGrossIndemnityCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "couple",
+          198400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "invalid",
+            null
+          ],
+          [
+            "joint",
+            null
+          ]
+        ],
+        "basis": "Family mode enum accepts couple or single (genitore solo)"
+      },
+      "rmggInputModeEnumField": {
+        "field": "rmggInputMode",
+        "outputId": "totalGrossIndemnityCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "monthly_divisor",
+          198400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "hourly",
+            null
+          ],
+          [
+            "annual",
+            null
+          ]
+        ],
+        "basis": "RMGG input mode enum accepts monthly_divisor or direct_daily"
+      }
+    },
+    "boundaries": {
+      "childAge6Cliff": {
+        "field": "childAgeYears",
+        "outputId": "totalGrossIndemnityCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "familyMode": "single",
+            "birthCohort": "pre_2023",
+            "mandatoryLeaveCohort": "year_2023",
+            "childAgeYears": "5",
+            "motherMonths": "1",
+            "motherPaidDays": "30"
+          },
+          192000
+        ],
+        "at": [
+          {
+            "familyMode": "single",
+            "birthCohort": "pre_2023",
+            "mandatoryLeaveCohort": "year_2023",
+            "childAgeYears": "6",
+            "motherMonths": "1",
+            "motherPaidDays": "30"
+          },
+          72000
+        ],
+        "after": [
+          {
+            "familyMode": "single",
+            "birthCohort": "pre_2023",
+            "mandatoryLeaveCohort": "year_2023",
+            "childAgeYears": "13",
+            "motherMonths": "1",
+            "motherPaidDays": "30"
+          },
+          72000
+        ],
+        "basis": "D.Lgs. 151/2001 Art. 34 c. 1 & Circ. 95/2025: 80% enhanced rate cliff at child's 6th birthday (age 5 -> €1,920 vs age 6 -> €720)"
+      },
+      "lowIncomeThresholdCliff": {
+        "field": "motherAnnualIncomeEur",
+        "outputId": "totalGrossIndemnityCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "familyMode": "single",
+            "motherMonthlyGrossEur": "1500.00",
+            "motherMonths": "11",
+            "motherPaidDays": "330",
+            "motherAnnualIncomeEur": "19885.12"
+          },
+          720000
+        ],
+        "at": [
+          {
+            "familyMode": "single",
+            "motherMonthlyGrossEur": "1500.00",
+            "motherMonths": "11",
+            "motherPaidDays": "330",
+            "motherAnnualIncomeEur": "19885.13"
+          },
+          630000
+        ],
+        "after": [
+          {
+            "familyMode": "single",
+            "motherMonthlyGrossEur": "1500.00",
+            "motherMonths": "11",
+            "motherPaidDays": "330",
+            "motherAnnualIncomeEur": "25000.00"
+          },
+          630000
+        ],
+        "basis": "D.Lgs. 151/2001 Art. 34 c. 3 & INPS Circ. 47/2026: Strict < €19,885.13 threshold for Months 10-11 (and father 7th month) 30% vs 0%"
+      },
+      "fatherBonus3MonthCliff": {
+        "field": "fatherMonths",
+        "outputId": "fatherBonusUnlocked",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "fatherMonths": "2",
+            "fatherPaidDays": "60"
+          },
+          false
+        ],
+        "at": [
+          {
+            "fatherMonths": "3",
+            "fatherPaidDays": "90"
+          },
+          true
+        ],
+        "after": [
+          {
+            "fatherMonths": "4",
+            "fatherPaidDays": "120"
+          },
+          true
+        ],
+        "basis": "D.Lgs. 151/2001 Art. 32 c. 2: Father taking >= 3 months unlocks 11-month couple cap & 7-month father cap"
+      },
+      "january31DayMonthCheck": {
+        "field": "motherPaidDays",
+        "outputId": "totalGrossIndemnityCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "motherMonths": "1",
+            "motherPaidDays": "28"
+          },
+          179200
+        ],
+        "at": [
+          {
+            "motherMonths": "1",
+            "motherPaidDays": "30"
+          },
+          192000
+        ],
+        "after": [
+          {
+            "motherMonths": "1",
+            "motherPaidDays": "31"
+          },
+          198400
+        ],
+        "basis": "INPS Circ. 130/2026 §§ 1, 4: Full 31-day January month pays 31 days (€1,984) vs 30 days (€1,920) while consuming 1 statutory month"
+      }
+    }
+  }
+}
