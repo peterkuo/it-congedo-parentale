@@ -968,6 +968,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
         </div>
       </section>
     <p data-text="fixedVersion"></p>
+      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
       <section class="dialog-footer-links">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
         <span>·</span>
@@ -998,7 +999,7 @@ SOFTWARE.</pre></details>
     </div>
   </dialog>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1125,7 +1126,8 @@ const messages = {
     errCoupleCapExceeded: 'Il totale di coppia non può superare 10 mesi (11 mesi se il Padre fruisce di almeno 3 mesi).',
     errMotherDaysMismatch: 'I giorni indennizzabili della Madre devono essere 0 se mesi=0, oppure tra 1 e mesi×31.',
     errFatherDaysMismatch: 'I giorni indennizzabili del Padre devono essere 0 se mesi=0, oppure tra 1 e mesi×31.',
-    errOutOfWindow: 'Data di valutazione fuori dall’anno normativo 2026.'
+    errOutOfWindow: 'Data di valutazione fuori dall’anno normativo 2026.',
+    shareApp: "Condividi questa app"
   },
   en: {
     appTitle: 'Italy Parental Leave INPS 2026',
@@ -1248,7 +1250,8 @@ const messages = {
     errCoupleCapExceeded: 'Combined couple months cannot exceed 10 (or 11 if Father takes at least 3 months).',
     errMotherDaysMismatch: 'Mother paid days must be 0 when months=0, or between 1 and months×31.',
     errFatherDaysMismatch: 'Father paid days must be 0 when months=0, or between 1 and months×31.',
-    errOutOfWindow: 'Evaluation date is outside the 2026 statutory window.'
+    errOutOfWindow: 'Evaluation date is outside the 2026 statutory window.',
+    shareApp: "Share this app"
   }
 };
 
@@ -11750,6 +11753,20 @@ if (isNodeCjs) {
     evaluateRuntimeWithDrafts
   };
 }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>

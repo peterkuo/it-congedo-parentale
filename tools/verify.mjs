@@ -185,7 +185,7 @@ test('LAW_META & Europe/Rome reviewDue boundary + directory/preview/offline/sw c
 
   const off = read('offline.html');
   assert.equal(off, offlineHTML(), 'Rebuild offline.html with node tools/offline.mjs');
-  assert.ok(fixedHTML(off, 'v001', read('LICENSE')).includes('it-congedo-parentale'));
+  assert.ok(fixedHTML(off, 'v002', read('LICENSE')).includes('it-congedo-parentale'));
 
   const files = new Set();
   const selfObj = { registration: { scope: 'https://example.org/it-congedo-parentale/' }, addEventListener() {} };

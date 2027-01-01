@@ -122,7 +122,8 @@ const messages = {
     errCoupleCapExceeded: 'Il totale di coppia non può superare 10 mesi (11 mesi se il Padre fruisce di almeno 3 mesi).',
     errMotherDaysMismatch: 'I giorni indennizzabili della Madre devono essere 0 se mesi=0, oppure tra 1 e mesi×31.',
     errFatherDaysMismatch: 'I giorni indennizzabili del Padre devono essere 0 se mesi=0, oppure tra 1 e mesi×31.',
-    errOutOfWindow: 'Data di valutazione fuori dall’anno normativo 2026.'
+    errOutOfWindow: 'Data di valutazione fuori dall’anno normativo 2026.',
+    shareApp: "Condividi questa app"
   },
   en: {
     appTitle: 'Italy Parental Leave INPS 2026',
@@ -245,7 +246,8 @@ const messages = {
     errCoupleCapExceeded: 'Combined couple months cannot exceed 10 (or 11 if Father takes at least 3 months).',
     errMotherDaysMismatch: 'Mother paid days must be 0 when months=0, or between 1 and months×31.',
     errFatherDaysMismatch: 'Father paid days must be 0 when months=0, or between 1 and months×31.',
-    errOutOfWindow: 'Evaluation date is outside the 2026 statutory window.'
+    errOutOfWindow: 'Evaluation date is outside the 2026 statutory window.',
+    shareApp: "Share this app"
   }
 };
 
